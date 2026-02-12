@@ -1,0 +1,23 @@
+/**
+ * FeedList 组件样式
+ */
+
+/* Feed 流列表容器 */
+.feedList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 空状态 */
+.emptyState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.emptyText {
+  color: #9ca3af;
+  font-size: 16px;
+}

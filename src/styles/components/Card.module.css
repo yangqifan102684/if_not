@@ -1,0 +1,271 @@
+/**
+ * Card 组件样式
+ */
+
+/* 卡片容器 */
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f3f4f6;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 卡片内容区 */
+.cardContent {
+  padding: 24px;
+}
+
+/* 标题 */
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+}
+
+/* "if not" 前缀 */
+.prefix {
+  color: #3b82f6;
+}
+
+/* 观点列表 */
+.perspectiveList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 观点项 */
+.perspectiveItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* 图标容器 */
+.iconWrapper {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  color: #22c55e;
+}
+
+/* 勾选图标 */
+.checkIcon {
+  width: 100%;
+  height: 100%;
+}
+
+/* 观点内容 */
+.perspectiveContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 观点文本 */
+.perspectiveText {
+  margin: 0;
+  color: #374151;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* 模型标签 */
+.modelLabel {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* 展开内容区域 */
+.expandedContent {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #f3f4f6;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 详情区块 */
+.section {
+  margin-bottom: 16px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+/* 区块标题 */
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+}
+
+/* 区块文本 */
+.sectionText {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Prompt 文本（等宽字体） */
+.promptText {
+  font-family: 'Courier New', Consolas, monospace;
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #f3f4f6;
+}
+
+/* 发布者信息 */
+.publisher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+/* 发布者头像 */
+.publisherAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 发布者信息 */
+.publisherInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 发布者名称 */
+.publisherName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* 发布时间 */
+.publisherTime {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* 操作栏 */
+.actionBar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* 操作按钮 */
+.actionButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.actionButton:hover {
+  background: #f9fafb;
+}
+
+.actionButton:active {
+  transform: scale(0.95);
+}
+
+/* 已点赞状态 */
+.liked {
+  color: #3b82f6 !important;
+}
+
+/* 已点踩状态 */
+.disliked {
+  color: #ef4444 !important;
+}
+
+/* 操作图标 */
+.actionIcon {
+  transition: transform 0.15s ease;
+}
+
+.actionButton:hover .actionIcon {
+  transform: scale(1.1);
+}
+
+/* 计数 */
+.count {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* 展开按钮 */
+.expandButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.expandButton:hover {
+  background: #f9fafb;
+  color: #3b82f6;
+}
+
+/* 箭头图标 */
+.chevron {
+  transition: transform 0.3s ease;
+}
+
+/* 旋转的箭头 */
+.chevronRotated {
+  transform: rotate(180deg);
+}

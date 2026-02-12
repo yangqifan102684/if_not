@@ -1,0 +1,37 @@
+/**
+ * App 主应用样式
+ */
+
+/* 应用根容器 */
+.app {
+  min-height: 100vh;
+  background: #f3f4f6;
+}
+
+/* 主内容区 */
+.main {
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+/* 日期标签 */
+.dateLabel {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* 日期文本 */
+.dateText {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #e5e7eb;
+  color: #4b5563;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+}

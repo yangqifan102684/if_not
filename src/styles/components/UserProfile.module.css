@@ -1,0 +1,141 @@
+/**
+ * UserProfile 组件样式
+ */
+
+/* 用户头像容器 */
+.userProfile {
+  position: relative;
+}
+
+/* 头像按钮 */
+.avatarButton {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.avatarButton:active {
+  transform: scale(0.95);
+}
+
+/* 头像图片 */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #f3f4f6;
+  object-fit: cover;
+  display: block;
+}
+
+/* 下拉菜单容器 */
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 256px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f3f4f6;
+  z-index: 50;
+  transform-origin: top right;
+}
+
+/* 下拉菜单动画 */
+.dropdownAnimate {
+  animation: dropdown 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 用户信息区域 */
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #f9fafb;
+}
+
+/* 大头像 */
+.avatarLarge {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid #eff6ff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+  object-fit: cover;
+}
+
+/* 用户名 */
+.userName {
+  font-weight: 700;
+  font-size: 18px;
+  color: #1f2937;
+  margin: 0;
+}
+
+/* 用户简介 */
+.userBio {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 4px 0 0 0;
+}
+
+/* 菜单列表 */
+.menuList {
+  padding: 8px;
+}
+
+/* 菜单项 */
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #374151;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  gap: 12px;
+  text-align: left;
+}
+
+.menuItem:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* 危险操作菜单项（退出登录） */
+.menuItemDanger {
+  color: #ef4444;
+}
+
+.menuItemDanger:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* 分割线 */
+.divider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 4px 0;
+}

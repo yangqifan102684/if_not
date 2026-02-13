@@ -5,7 +5,8 @@
 import { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { FeedList } from './components/FeedList';
-import { mockUser, mockCards } from './data/mockData';
+import { mockUser } from './data/mockData';
+import { generateRandomCards } from './utils/randomCardGenerator';
 import styles from '@/styles/App.module.css';
 
 /**
@@ -26,8 +27,8 @@ const getCurrentDate = (): string => {
 function App() {
   // 用户状态
   const [user] = useState(mockUser);
-  // 卡片数据状态
-  const [cards] = useState(mockCards);
+  // 卡片数据状态 - 生成15个随机卡片作为初始数据
+  const [cards] = useState(() => generateRandomCards(15));
   // 当前日期
   const [currentDate, setCurrentDate] = useState(getCurrentDate());
 

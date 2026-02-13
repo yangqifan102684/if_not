@@ -1,0 +1,391 @@
+/**
+ * Modal 组件样式
+ * 带背景模糊效果的弹框
+ */
+
+/* 遮罩层（背景模糊） */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+  padding: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 弹框容器 */
+.modal {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.3s ease-out;
+  padding: 32px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 关闭按钮 */
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  background: #e5e7eb;
+  color: #111827;
+  transform: scale(1.05);
+}
+
+.closeButton:active {
+  transform: scale(0.95);
+}
+
+/* 标题 */
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 24px 0;
+  line-height: 1.3;
+  padding-right: 40px;
+}
+
+/* "if not" 前缀 */
+.prefix {
+  color: #3b82f6;
+}
+
+/* 区块 */
+.section {
+  margin-bottom: 24px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+/* 区块标题 */
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 核心观点列表 */
+.perspectiveList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 观点项 */
+.perspectiveItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #f3f4f6;
+}
+
+/* 观点头部 */
+.perspectiveHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 模型标签 */
+.modelLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b82f6;
+  padding: 2px 8px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 4px;
+}
+
+/* 观点操作区 */
+.perspectiveActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* 观点投票按钮 */
+.voteButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.voteButton:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #374151;
+}
+
+.voteButton:active {
+  transform: scale(0.95);
+}
+
+.voteButton.liked {
+  color: #3b82f6;
+}
+
+.voteButton.disliked {
+  color: #ef4444;
+}
+
+.voteCount {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* 观点文本 */
+.perspectiveText {
+  margin: 0;
+  color: #374151;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* 区块文本 */
+.sectionText {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* Prompt 文本（等宽字体） */
+.promptText {
+  margin: 0;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5563;
+  background: #1f2937;
+  color: #e5e7eb;
+  padding: 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 发布者信息 */
+.publisher {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border-radius: 12px;
+}
+
+/* 发布者头像 */
+.publisherAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 发布者信息 */
+.publisherInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+/* 发布者名称 */
+.publisherName {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* 发布时间 */
+.publisherTime {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* 发布者简介 */
+.publisherBio {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* 投票区域 */
+.voteSection {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* 投票按钮容器 */
+.voteButtons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 大号投票按钮 */
+.voteButtonLarge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.voteButtonLarge:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.voteButtonLarge:active {
+  transform: scale(0.97);
+}
+
+.voteButtonLarge.liked {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.voteButtonLarge.disliked {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* 响应式设计 */
+@media (max-width: 640px) {
+  .modal {
+    padding: 24px;
+    max-height: 90vh;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .sectionTitle {
+    font-size: 14px;
+  }
+
+  .perspectiveText,
+  .sectionText {
+    font-size: 14px;
+  }
+
+  .promptText {
+    font-size: 12px;
+    padding: 12px;
+  }
+
+  .publisher {
+    padding: 12px;
+  }
+
+  .publisherAvatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .publisherName {
+    font-size: 15px;
+  }
+
+  .voteButtons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .voteButtonLarge {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .perspectiveActions {
+    flex-direction: row;
+  }
+}

@@ -16,6 +16,10 @@ export interface Perspective {
   content: string;
   /** 来源模型 */
   model: ModelType;
+  /** 点赞数 */
+  likes?: number;
+  /** 点踩数 */
+  dislikes?: number;
 }
 
 /**

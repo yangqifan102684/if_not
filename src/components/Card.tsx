@@ -1,11 +1,12 @@
 /**
  * Card 组件
- * Feed 流卡片，支持展开/收起详情
+ * Feed 流卡片，点击详情打开弹框
  */
 import React, { useState } from 'react';
-import { ThumbsUp, ThumbsDown, ChevronDown } from 'lucide-react';
+import { ThumbsUp, ThumbsDown } from 'lucide-react';
 import type { CardData as CardDataType, VoteType } from '@/types';
 import styles from '@/styles/components/Card.module.css';
+import Modal from './Modal';
 
 /**
  * 图标组件 - 使用纯CSS绘制的勾选图标
@@ -25,8 +26,8 @@ interface CardProps {
  * 卡片组件
  */
 export const Card: React.FC<CardProps> = ({ data }) => {
-  // 展开状态
-  const [isExpanded, setIsExpanded] = useState(false);
+  // 弹框状态
+  const [isModalOpen, setIsModalOpen] = useState(false);
   // 投票状态
   const [voteState, setVoteState] = useState({
     isLiked: false,
@@ -36,10 +37,17 @@ export const Card: React.FC<CardProps> = ({ data }) => {
   });
 
   /**
-   * 切换展开/收起状态
+   * 打开弹框
    */
-  const toggleExpand = () => {
-    setIsExpanded((prev) => !prev);
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  /**
+   * 关闭弹框
+   */
+  const closeModal = () => {
+    setIsModalOpen(false);
   };
 
   /**
@@ -115,37 +123,6 @@ export const Card: React.FC<CardProps> = ({ data }) => {
         </ul>
 
         {/* 详情区域（展开后显示） */}
-        {isExpanded && (
-          <div className={styles.expandedContent}>
-            {data.details && (
-              <div className={styles.section}>
-                <h3 className={styles.sectionTitle}>详细观点</h3>
-                <p className={styles.sectionText}>{data.details}</p>
-              </div>
-            )}
-
-            {data.prompt && (
-              <div className={styles.section}>
-                <h3 className={styles.sectionTitle}>完整 Prompt</h3>
-                <p className={`${styles.sectionText} ${styles.promptText}`}>{data.prompt}</p>
-              </div>
-            )}
-
-            {data.publisher && (
-              <div className={styles.publisher}>
-                <img
-                  src={data.publisher.avatar}
-                  alt={data.publisher.name}
-                  className={styles.publisherAvatar}
-                />
-                <div className={styles.publisherInfo}>
-                  <span className={styles.publisherName}>{data.publisher.name}</span>
-                  <span className={styles.publisherTime}>{data.publisher.publishTime}</span>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
 
         {/* 操作栏 */}
         <div className={styles.actionBar}>
@@ -183,23 +160,21 @@ export const Card: React.FC<CardProps> = ({ data }) => {
             )}
           </button>
 
-          {/* 展开/收起按钮 */}
+          {/* 详情按钮 */}
           {(data.details || data.prompt) && (
             <button
-              className={styles.expandButton}
-              onClick={toggleExpand}
-              aria-label={isExpanded ? '收起详情' : '展开详情'}
-              aria-expanded={isExpanded}
+              className={styles.detailButton}
+              onClick={openModal}
+              aria-label="查看详情"
             >
-              <span>{isExpanded ? '收起' : '详情'}</span>
-              <ChevronDown
-                size={18}
-                className={`${styles.chevron} ${isExpanded ? styles.chevronRotated : ''}`}
-              />
+              <span>详情</span>
             </button>
           )}
         </div>
       </div>
+
+      {/* 详情弹框 */}
+      <Modal data={data} isOpen={isModalOpen} onClose={closeModal} />
     </article>
   );
 };

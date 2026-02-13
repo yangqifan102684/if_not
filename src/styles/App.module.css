@@ -10,9 +10,9 @@
 
 /* 主内容区 */
 .main {
-  max-width: 448px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 32px 16px;
+  padding: 32px 24px;
 }
 
 /* 日期标签 */

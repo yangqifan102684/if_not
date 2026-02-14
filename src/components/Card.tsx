@@ -37,6 +37,15 @@ export const Card: React.FC<CardProps> = ({ data }) => {
   });
 
   /**
+   * 找出点赞数最高的观点的索引
+   */
+  const topRatedPerspectiveIndex = data.perspectives.reduce((maxIndex, perspective, currentIndex, arr) => {
+    const currentLikes = perspective.likes ?? 0;
+    const maxLikes = arr[maxIndex].likes ?? 0;
+    return currentLikes > maxLikes ? currentIndex : maxIndex;
+  }, 0);
+
+  /**
    * 打开弹框
    */
   const openModal = () => {
@@ -110,7 +119,10 @@ export const Card: React.FC<CardProps> = ({ data }) => {
         {/* 核心观点列表 */}
         <ul className={styles.perspectiveList}>
           {data.perspectives.map((perspective, index) => (
-            <li key={index} className={styles.perspectiveItem}>
+            <li
+              key={index}
+              className={`${styles.perspectiveItem} ${index === topRatedPerspectiveIndex && (perspective.likes ?? 0) > 0 ? styles.topRated : ''}`}
+            >
               <span className={styles.iconWrapper}>
                 <CheckIcon />
               </span>

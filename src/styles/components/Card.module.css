@@ -61,6 +61,20 @@
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+/* 高亮观点 - 点赞数最高 */
+.perspectiveItem.topRated {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fcd34d;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.15);
+}
+
+.perspectiveItem.topRated .iconWrapper {
+  color: #f59e0b;
 }
 
 /* 图标容器 */

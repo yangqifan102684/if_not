@@ -41,3 +41,28 @@
   letter-spacing: -0.02em;
   color: #1f2937;
 }
+
+/* 右侧操作区 */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 管理链接 */
+.adminLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.adminLink:hover {
+  background: #f1f5f9;
+  color: #1a1a1a;
+}

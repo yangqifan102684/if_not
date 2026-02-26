@@ -1,13 +1,21 @@
 /**
  * App 主应用组件
- * 应用的根组件，整合所有子组件
+ * 应用的根组件，整合所有子组件，配置路由
  */
 import { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { FeedList } from './components/FeedList';
-import { mockUser } from './data/mockData';
+import { AdminLayout } from './components/admin/AdminLayout';
+import { TopicList } from './components/admin/TopicList';
+import { TopicForm } from './components/admin/TopicForm';
+import { mockUser, mockCards } from './data/mockData';
 import { generateRandomCards } from './utils/randomCardGenerator';
+import { initializeData } from './data/cardStore';
 import styles from '@/styles/App.module.css';
+
+// 初始化数据（仅在首次加载时）
+initializeData(mockCards);
 
 /**
  * 获取当前日期的格式化字符串
@@ -22,9 +30,9 @@ const getCurrentDate = (): string => {
 };
 
 /**
- * 应用根组件
+ * 首页组件
  */
-function App() {
+const HomePage: React.FC = () => {
   // 用户状态
   const [user] = useState(mockUser);
   // 卡片数据状态 - 生成15个随机卡片作为初始数据
@@ -57,6 +65,27 @@ function App() {
         <FeedList cards={cards} />
       </main>
     </div>
+  );
+};
+
+/**
+ * 应用根组件
+ */
+function App() {
+  return (
+    <Router>
+      <Routes>
+        {/* 首页 - Feed 流 */}
+        <Route path="/" element={<HomePage />} />
+
+        {/* 独立管理后台路由 - 使用 AdminLayout */}
+        <Route path="/manage" element={<AdminLayout />}>
+          <Route index element={<TopicList />} />
+          <Route path="new" element={<TopicForm />} />
+          <Route path="edit/:id" element={<TopicForm />} />
+        </Route>
+      </Routes>
+    </Router>
   );
 }
 
